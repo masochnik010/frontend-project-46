@@ -13,8 +13,5 @@
   "scripts": {},
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "commander": "^15.1.0"
-  }
+  "license": "ISC"
 }

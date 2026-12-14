@@ -1,17 +1,48 @@
 #!/usr/bin/env node
 
-import { Command } from "commander";
-import genDiff from "../src/index.js";
+import { parseArgs } from 'node:util';
+import genDiff from '../src/index.js';
 
-const program = new Command();
+const helpText = `
+  Usage: gendiff [options] <filepath1> <filepath2>
 
-program
-  .version("1.0.0")
-  .description("Compares two configuration files and shows a difference.")
-  .option("-f, --format [type]", "output format", "stylish")
-  .arguments("<filepath1> <filepath2>")
-  .action((filepath1, filepath2) => {
-    console.log(genDiff(filepath1, filepath2, program.opts().format));
-  });
+  Compares two configuration files and shows a difference.
 
-program.parse();
+  Options:
+    -V, --version        output the version number
+    -f, --format <type>  output format
+    -h, --help           display help for command
+`;
+
+const options = {
+  version: {
+    type: 'boolean',
+    short: 'V',
+  },
+  format: {
+    type: 'string',
+    short: 'f',
+  },
+  help: {
+    type: 'boolean',
+    short: 'h',
+  },
+};
+
+const { values, positionals } = parseArgs({
+  options,
+  allowPositionals: true,
+});
+
+if (values.help) {
+  console.log(helpText);
+  process.exit(0);
+}
+
+if (values.version) {
+  console.log('1.0.0');
+  process.exit(0);
+}
+
+const [filepath1, filepath2] = positionals;
+console.log(genDiff(filepath1, filepath2, values.format));
