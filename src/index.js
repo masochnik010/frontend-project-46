@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import _ from 'lodash';
 import parse from './parsers.js';
 
 const getFullPath = (filepath) => path.resolve(process.cwd(), filepath);
@@ -16,7 +17,7 @@ const genDiff = (filepath1, filepath2) => {
   const data1 = getData(filepath1);
   const data2 = getData(filepath2);
 
-  const keys = Array.from(new Set([...Object.keys(data1), ...Object.keys(data2)])).sort();
+  const keys = _.sortBy(_.union(Object.keys(data1), Object.keys(data2)));
 
   const lines = keys.map((key) => {
     if (!Object.hasOwn(data1, key)) {
