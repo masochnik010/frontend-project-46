@@ -1,12 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
-import parse from "./parsers.js";
-import buildDiff from "./buildDiff.js";
-import format from "./formatters/index.js";
+import fs from 'node:fs';
+import path from 'node:path';
+import parse from './parsers.js';
+import buildDiff from './buildDiff.js';
+import format from './formatters/index.js';
 
 const getFullPath = (filepath) => path.resolve(process.cwd(), filepath);
 const getFormat = (filepath) => path.extname(filepath).slice(1);
-const readFile = (filepath) => fs.readFileSync(getFullPath(filepath), "utf-8");
+const readFile = (filepath) => fs.readFileSync(getFullPath(filepath), 'utf-8');
 
 const getData = (filepath) => {
   const content = readFile(filepath);
@@ -14,7 +14,7 @@ const getData = (filepath) => {
   return parse(content, formatName);
 };
 
-const genDiff = (filepath1, filepath2, formatName = "stylish") => {
+const genDiff = (filepath1, filepath2, formatName = 'stylish') => {
   const data1 = getData(filepath1);
   const data2 = getData(filepath2);
   const diffTree = buildDiff(data1, data2);
