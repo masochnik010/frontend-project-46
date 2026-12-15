@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { parseArgs } from 'node:util';
-import genDiff from '../src/index.js';
+import { parseArgs } from "node:util";
+import genDiff from "../src/index.js";
 
 const helpText = `
   Usage: gendiff [options] <filepath1> <filepath2>
@@ -10,22 +10,23 @@ const helpText = `
 
   Options:
     -V, --version        output the version number
-    -f, --format <type>  output format
+    -f, --format <type>  output format (default: "stylish")
     -h, --help           display help for command
 `;
 
 const options = {
   version: {
-    type: 'boolean',
-    short: 'V',
+    type: "boolean",
+    short: "V",
   },
   format: {
-    type: 'string',
-    short: 'f',
+    type: "string",
+    short: "f",
+    default: "stylish",
   },
   help: {
-    type: 'boolean',
-    short: 'h',
+    type: "boolean",
+    short: "h",
   },
 };
 
@@ -40,7 +41,7 @@ if (values.help) {
 }
 
 if (values.version) {
-  console.log('1.0.0');
+  console.log("1.0.0");
   process.exit(0);
 }
 

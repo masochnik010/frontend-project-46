@@ -13,16 +13,22 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/masochnik010/frontend-project-46.git
 cd frontend-project-46
+npm ci
+npm link
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+gendiff [options] <filepath1> <filepath2>
+```
+
+### Демонстрация работы (JSON и YAML)
+
+[![asciicast](https://asciinema.org)](https://asciinema.org)
 
 ---
 

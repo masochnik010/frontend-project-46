@@ -1,21 +1,18 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test } from "vitest";
-import path from "path";
 import genDiff from "./src/index.js";
 
-test.each([
-  ["json", "__fixtures__"],
-  ["yml", ""],
-])("genDiff flat %s", (format, dir) => {
-  const filepath1 = path.join(import.meta.dirname, dir, `file1.${format}`);
-  const filepath2 = path.join(import.meta.dirname, dir, `file2.${format}`);
-  const expected = `{
-  - follow: false
-    host: hexlet.io
-  - proxy: 123.234.53.22
-  - timeout: 50
-  + timeout: 20
-  + verbose: true
-}`;
+const getFixturePath = (filename) =>
+  path.join(import.meta.dirname, "__fixtures__", filename);
+const readFile = (filename) =>
+  fs.readFileSync(getFixturePath(filename), "utf-8").trim();
 
-  expect(genDiff(filepath1, filepath2)).toEqual(expected);
+const expectedStylish = readFile("expected_stylish.txt");
+
+test.each(["json", "yml"])("genDiff stylish %s", (format) => {
+  const filepath1 = getFixturePath(`file1.${format}`);
+  const filepath2 = getFixturePath(`file2.${format}`);
+
+  expect(genDiff(filepath1, filepath2)).toEqual(expectedStylish);
 });
