@@ -37,7 +37,7 @@ gendiff [options] <filepath1> <filepath2>
 ---
 
 <details>
-<summary>Автоматические тесты Хекслета</summary>
+<summary>Автоматические тесты Хекслета </summary>
 
 Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
 
