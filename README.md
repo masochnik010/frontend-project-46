@@ -28,11 +28,11 @@ gendiff [options] <filepath1> <filepath2>
 
 ### Плоский формат (`--format plain`)
 
-[![asciicast](https://asciinema.org)](https://asciinema.org)
+[![asciicast](https://asciinema.org)](https://asciinema.org/a/yMvnYH0QOhWI4exy)
 
 ### Демонстрация работы (JSON и YAML)
 
-[![asciicast](https://asciinema.org)](https://asciinema.org)
+[![asciicast](https://asciinema.org)](https://asciinema.org/a/YCbvHXrdFhh3I1q7)
 
 ---
 
