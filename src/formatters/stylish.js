@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import isPlainObject from 'lodash/isPlainObject.js';
 
 const spacesCount = 4;
 const leftOffset = 2;
@@ -7,7 +7,7 @@ const getIndent = (depth) => ' '.repeat(depth * spacesCount - leftOffset);
 const getBracketIndent = (depth) => ' '.repeat((depth - 1) * spacesCount);
 
 const stringify = (value, depth) => {
-  if (!_.isPlainObject(value)) {
+  if (!isPlainObject(value)) {
     return `${value}`;
   }
 
