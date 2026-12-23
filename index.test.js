@@ -1,26 +1,33 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { expect, test } from 'vitest';
-import genDiff from './src/index.js';
+import fs from "node:fs";
+import path from "node:path";
+import { test, expect } from "vitest";
+import genDiff from "./src/index.js";
 
-const getFixturePath = (filename) => path.join(import.meta.dirname, '__fixtures__', filename);
-const readFile = (filename) => fs.readFileSync(getFixturePath(filename), 'utf-8').trim();
+const getFixturePath = (filename) =>
+  path.join(import.meta.dirname, "__fixtures__", filename);
+const readFixture = (filename) =>
+  fs.readFileSync(getFixturePath(filename), "utf-8").trim();
 
-const expectedStylish = readFile('expected_stylish.txt');
-const expectedPlain = readFile('expected_plain.txt');
+test.each(["json", "yml"])("gendiff %s files", (ext) => {
+  const filepath1 = getFixturePath(`file1.${ext}`);
+  const filepath2 = getFixturePath(`file2.${ext}`);
 
-test.each(['json', 'yml'])('genDiff %s', (extension) => {
-  const filepath1 = getFixturePath(`file1.${extension}`);
-  const filepath2 = getFixturePath(`file2.${extension}`);
-
-  expect(genDiff(filepath1, filepath2)).toEqual(expectedStylish);
-  expect(genDiff(filepath1, filepath2, 'stylish')).toEqual(expectedStylish);
-  expect(genDiff(filepath1, filepath2, 'plain')).toEqual(expectedPlain);
+  expect(genDiff(filepath1, filepath2)).toEqual(
+    readFixture("expected_stylish.txt"),
+  );
+  expect(genDiff(filepath1, filepath2, "stylish")).toEqual(
+    readFixture("expected_stylish.txt"),
+  );
+  expect(genDiff(filepath1, filepath2, "plain")).toEqual(
+    readFixture("expected_plain.txt"),
+  );
 });
 
-test('genDiff throws on unknown format', () => {
-  const filepath1 = getFixturePath('file1.json');
-  const filepath2 = getFixturePath('file2.json');
+test("unknown format throws error", () => {
+  const filepath1 = getFixturePath("file1.json");
+  const filepath2 = getFixturePath("file2.json");
 
-  expect(() => genDiff(filepath1, filepath2, 'unknown')).toThrow();
+  expect(() => genDiff(filepath1, filepath2, "unknown")).toThrow(
+    "Unknown format: 'unknown'",
+  );
 });
